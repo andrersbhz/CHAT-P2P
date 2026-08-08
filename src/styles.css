@@ -1,0 +1,458 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Absoluto Glamur — Design System (feminino premium)
+ * Todas as cores em oklch. Tokens semânticos apenas.
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-plum: var(--plum);
+  --color-berry: var(--berry);
+  --color-lavender: var(--lavender);
+  --color-champagne: var(--champagne);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-soft: 0 1px 2px oklch(0.3 0.05 0 / 0.04), 0 8px 24px oklch(0.3 0.05 0 / 0.06);
+  --shadow-elegant: 0 4px 12px oklch(0.3 0.05 0 / 0.08), 0 24px 48px -12px oklch(0.3 0.05 0 / 0.14);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Fundos */
+  --background: oklch(0.985 0.008 20); /* #FFF8F7 */
+  --foreground: oklch(0.22 0.02 350); /* #251E23 */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 350);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 350);
+
+  /* Rosa berry — primária */
+  --primary: oklch(0.55 0.16 5); /* #C64B76 */
+  --primary-foreground: oklch(0.99 0.005 20);
+
+  /* Fundo secundário */
+  --secondary: oklch(0.94 0.014 15); /* #F7EFEE */
+  --secondary-foreground: oklch(0.32 0.05 355);
+
+  --muted: oklch(0.94 0.014 15);
+  --muted-foreground: oklch(0.5 0.02 355); /* #70636B */
+
+  /* Champagne — accent */
+  --accent: oklch(0.82 0.09 80); /* #D7B47A */
+  --accent-foreground: oklch(0.25 0.03 60);
+
+  --destructive: oklch(0.6 0.18 20); /* #C84955 */
+  --destructive-foreground: oklch(0.99 0.005 20);
+
+  --border: oklch(0.9 0.014 15); /* #E9DDDF */
+  --input: oklch(0.9 0.014 15);
+  --ring: oklch(0.55 0.16 5);
+
+  /* Tokens de marca extras */
+  --plum: oklch(0.4 0.08 355); /* #6D405F ameixa */
+  --berry: oklch(0.5 0.14 5); /* #A84C69 rosa queimado */
+  --lavender: oklch(0.68 0.05 320); /* #A890AE */
+  --champagne: oklch(0.82 0.09 80); /* #D7B47A */
+  --success: oklch(0.58 0.12 160); /* #2F8B6D */
+  --warning: oklch(0.72 0.14 70); /* #D3943A */
+
+  --chart-1: oklch(0.55 0.16 5);
+  --chart-2: oklch(0.4 0.08 355);
+  --chart-3: oklch(0.68 0.05 320);
+  --chart-4: oklch(0.82 0.09 80);
+  --chart-5: oklch(0.58 0.12 160);
+
+  --sidebar: oklch(0.99 0.006 20);
+  --sidebar-foreground: oklch(0.22 0.02 350);
+  --sidebar-primary: oklch(0.55 0.16 5);
+  --sidebar-primary-foreground: oklch(0.99 0.005 20);
+  --sidebar-accent: oklch(0.95 0.012 15);
+  --sidebar-accent-foreground: oklch(0.32 0.05 355);
+  --sidebar-border: oklch(0.9 0.014 15);
+  --sidebar-ring: oklch(0.55 0.16 5);
+}
+
+.dark {
+  --background: oklch(0.13 0.02 350);
+  --foreground: oklch(0.97 0.008 20);
+  --card: oklch(0.18 0.025 350);
+  --card-foreground: oklch(0.97 0.008 20);
+  --popover: oklch(0.18 0.025 350);
+  --popover-foreground: oklch(0.97 0.008 20);
+  --primary: oklch(0.7 0.24 5);
+  --primary-foreground: oklch(0.15 0.02 350);
+  --secondary: oklch(0.22 0.03 350);
+  --secondary-foreground: oklch(0.97 0.008 20);
+  --muted: oklch(0.22 0.03 350);
+  --muted-foreground: oklch(0.72 0.02 350);
+  --accent: oklch(0.88 0.22 130);
+  --accent-foreground: oklch(0.18 0.05 140);
+  --destructive: oklch(0.65 0.18 20);
+  --destructive-foreground: oklch(0.99 0.005 20);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.24 5);
+  --plum: oklch(0.55 0.08 355);
+  --berry: oklch(0.7 0.24 5);
+  --lavender: oklch(0.75 0.05 320);
+  --champagne: oklch(0.82 0.09 80);
+  --success: oklch(0.88 0.22 130); /* verde limão neon */
+  --success-foreground: oklch(0.18 0.05 140); /* letras escuras sobre limão */
+  --warning: oklch(0.75 0.14 70);
+  --neon-pink: oklch(0.72 0.28 5);
+  --sidebar: oklch(0.15 0.02 350);
+  --sidebar-foreground: oklch(0.97 0.008 20);
+  --sidebar-primary: oklch(0.7 0.24 5);
+  --sidebar-primary-foreground: oklch(0.15 0.02 350);
+  --sidebar-accent: oklch(0.28 0.05 355);
+  --sidebar-accent-foreground: oklch(0.99 0.005 20);
+  --sidebar-border: oklch(0.72 0.28 5 / 35%);
+  --sidebar-ring: oklch(0.72 0.28 5);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overscroll-behavior-y: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Native <select> dropdown lists: garante contraste em light/dark */
+  select {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+  select option,
+  select optgroup {
+    background-color: var(--color-popover);
+    color: var(--color-popover-foreground);
+  }
+
+  /* ------------------------------------------------------------
+   * Botões — contraste garantido:
+   *   fundo escuro  → texto branco
+   *   fundo claro   → texto escuro
+   * Aplica-se a <button>, [role=button] e <a> com classe de fundo,
+   * SEM sobrescrever quando o componente já define text-*.
+   * ------------------------------------------------------------ */
+
+  /* Fundos ESCUROS → texto claro */
+  :where(button, [role="button"], a).bg-primary,
+  :where(button, [role="button"], a).bg-destructive,
+  :where(button, [role="button"], a).bg-foreground,
+  :where(button, [role="button"], a).bg-black,
+  :where(button, [role="button"], a).bg-neutral-800,
+  :where(button, [role="button"], a).bg-neutral-900,
+  :where(button, [role="button"], a).bg-slate-800,
+  :where(button, [role="button"], a).bg-slate-900,
+  :where(button, [role="button"], a).bg-zinc-800,
+  :where(button, [role="button"], a).bg-zinc-900,
+  :where(button, [role="button"], a).bg-gray-800,
+  :where(button, [role="button"], a).bg-gray-900 {
+    color: #ffffff;
+  }
+  :where(button, [role="button"], a).bg-success {
+    color: oklch(0.15 0 0);
+  }
+
+  /* Fundos CLAROS → texto escuro */
+  :where(button, [role="button"], a).bg-white,
+  :where(button, [role="button"], a).bg-neutral-50,
+  :where(button, [role="button"], a).bg-neutral-100,
+  :where(button, [role="button"], a).bg-neutral-200,
+  :where(button, [role="button"], a).bg-slate-50,
+  :where(button, [role="button"], a).bg-slate-100,
+  :where(button, [role="button"], a).bg-gray-50,
+  :where(button, [role="button"], a).bg-gray-100,
+  :where(button, [role="button"], a).bg-zinc-50,
+  :where(button, [role="button"], a).bg-zinc-100 {
+    color: oklch(0.15 0 0);
+  }
+
+  /* Tokens semânticos: usam o foreground pareado do tema (light/dark automático) */
+  :where(button, [role="button"], a).bg-background {
+    color: var(--color-foreground);
+  }
+  :where(button, [role="button"], a).bg-card {
+    color: var(--color-card-foreground);
+  }
+  :where(button, [role="button"], a).bg-popover {
+    color: var(--color-popover-foreground);
+  }
+  :where(button, [role="button"], a).bg-muted {
+    color: var(--color-muted-foreground);
+  }
+  :where(button, [role="button"], a).bg-secondary {
+    color: var(--color-secondary-foreground);
+  }
+  :where(button, [role="button"], a).bg-accent {
+    color: var(--color-accent-foreground);
+  }
+}
+
+/* ============================================================
+ * Admin Panel — Neon Pink Theme (aplica apenas no dark mode)
+ * ============================================================ */
+
+.dark .admin-shell {
+  background-color: oklch(0.09 0.015 350);
+}
+
+/* Sidebar / menu — hover e ativo mais claros com borda neon rosa */
+.dark .admin-shell .admin-nav-link {
+  border: 1px solid transparent;
+}
+.dark .admin-shell .admin-nav-link:hover {
+  background-color: oklch(0.32 0.08 355);
+  color: oklch(1 0 0);
+  border-color: var(--neon-pink);
+  box-shadow:
+    0 0 0 1px var(--neon-pink),
+    0 0 12px oklch(0.72 0.28 5 / 55%);
+}
+.dark .admin-shell .admin-nav-link[data-active] {
+  background-color: oklch(0.38 0.12 355);
+  color: oklch(1 0 0);
+  border-color: var(--neon-pink);
+  box-shadow:
+    0 0 0 1px var(--neon-pink),
+    0 0 18px oklch(0.72 0.28 5 / 75%);
+}
+
+/* Efeito neon rosa nos boxes/cards do admin (apenas cards reais, não wrappers) */
+.dark .admin-shell [data-slot="card"],
+.dark .admin-shell .admin-card {
+  border-color: oklch(0.72 0.28 5 / 40%);
+  box-shadow:
+    0 0 22px oklch(0.72 0.28 5 / 18%),
+    0 10px 30px -12px oklch(0 0 0 / 60%);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.dark .admin-shell [data-slot="card"]:hover,
+.dark .admin-shell .admin-card:hover {
+  border-color: var(--neon-pink);
+  box-shadow:
+    0 0 42px oklch(0.72 0.28 5 / 65%),
+    0 0 80px oklch(0.88 0.22 130 / 28%),
+    0 12px 36px -12px oklch(0 0 0 / 70%);
+  transform: translateY(-2px);
+}
+
+/* Light mode: neon hover suave (rosa + verde limão) */
+.admin-shell [data-slot="card"],
+.admin-shell .admin-card {
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Padding base 15px nos boxes do admin (sem sobrescrever utilitários p-* explícitos) */
+:where(.admin-shell main [data-slot="card"], .admin-shell main .admin-card) {
+  padding: 15px;
+}
+
+.admin-shell [data-slot="card"]:hover,
+.admin-shell .admin-card:hover {
+  border-color: oklch(0.72 0.28 5 / 70%);
+  box-shadow:
+    0 0 28px oklch(0.72 0.28 5 / 35%),
+    0 0 60px oklch(0.88 0.22 130 / 20%),
+    0 10px 30px -12px oklch(0 0 0 / 20%);
+  transform: translateY(-2px);
+}
+
+/* Header do admin ganha assinatura neon */
+.dark .admin-shell > div > header {
+  border-bottom-color: oklch(0.72 0.28 5 / 45%);
+  box-shadow:
+    0 1px 0 0 oklch(0.72 0.28 5 / 35%),
+    0 8px 24px -12px oklch(0.72 0.28 5 / 25%);
+}
+
+/* Sidebar borda direita neon */
+.dark .admin-shell aside {
+  border-right-color: oklch(0.72 0.28 5 / 45%);
+  box-shadow: inset -1px 0 0 0 oklch(0.72 0.28 5 / 30%);
+}
+
+/* Badges/pills verdes viram verde limão com letras escuras (dark only) */
+.dark .admin-shell .bg-success,
+.dark .admin-shell [class*="bg-success"] {
+  background-color: var(--success) !important;
+  color: var(--success-foreground) !important;
+}
+.dark .admin-shell .text-success {
+  color: var(--success) !important;
+}
+
+/* Página com muitos cards (ex: Integrações): remove hover/transitions caros
+ * que causavam repaints e travavam a rolagem. Mantém visual base. */
+.admin-plain [data-slot="card"],
+.admin-plain .admin-card,
+.admin-plain section.rounded-xl,
+.admin-plain section.rounded-2xl,
+.admin-plain article.rounded-xl,
+.admin-plain article.rounded-2xl,
+.admin-plain .rounded-xl,
+.admin-plain .rounded-2xl {
+  transition: none !important;
+  transform: none !important;
+}
+.admin-plain [data-slot="card"]:hover,
+.admin-plain .admin-card:hover,
+.admin-plain section.rounded-xl:hover,
+.admin-plain section.rounded-2xl:hover,
+.admin-plain article.rounded-xl:hover,
+.admin-plain article.rounded-2xl:hover,
+.admin-plain .rounded-xl:hover,
+.admin-plain .rounded-2xl:hover {
+  transform: none !important;
+  box-shadow: 0 1px 2px oklch(0.3 0.05 0 / 0.06) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Scrollbar da sidebar do admin — rosa claro do sistema */
+.admin-shell aside,
+.admin-shell aside * {
+  scrollbar-color: oklch(0.82 0.09 15) transparent;
+  scrollbar-width: thin;
+}
+.admin-shell aside ::-webkit-scrollbar,
+.admin-shell aside::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.admin-shell aside ::-webkit-scrollbar-track,
+.admin-shell aside::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-shell aside ::-webkit-scrollbar-thumb,
+.admin-shell aside::-webkit-scrollbar-thumb {
+  background-color: oklch(0.82 0.09 15);
+  border-radius: 999px;
+}
+.admin-shell aside ::-webkit-scrollbar-thumb:hover,
+.admin-shell aside::-webkit-scrollbar-thumb:hover {
+  background-color: oklch(0.72 0.15 10);
+}
+
+/* Light mode: menu hover/ativo também mais claros com toque rosa suave */
+.admin-shell .admin-nav-link:hover {
+  background-color: oklch(0.97 0.02 355);
+  color: var(--sidebar-primary);
+}
+.admin-shell .admin-nav-link[data-active] {
+  background-color: oklch(0.94 0.04 355);
+  color: var(--sidebar-primary);
+  box-shadow: inset 0 0 0 1px oklch(0.55 0.16 5 / 40%);
+}
+
+/* Quantum Lovable - watermark removal */
+#lovable-badge {
+  display: none !important;
+}
+a[href*="lovable.dev"],
+iframe[src*="lovable.dev"],
+div[style*="Edit with Lovable"],
+.lovable-badge {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  z-index: -9999 !important;
+}

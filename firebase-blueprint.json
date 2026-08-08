@@ -1,0 +1,14 @@
+{
+  "entities": {
+    "users": {
+      "fields": {
+        "email": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Absoluto Glamur",
+  "description": "E-commerce platform and store management applet",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
